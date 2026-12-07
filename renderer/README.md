@@ -1,36 +1,28 @@
-# Renderer (React + Vite)
+# Interface React
 
-Frontend do app Electron.
+O módulo `renderer` contém a interface do Gestor de Dívidas, construída com React, TypeScript e Vite.
 
-## Scripts
-- `npm run dev` - servidor local Vite
-- `npm run build` - build de produção
-- `npm run lint` - lint do código
+## Configuração
 
-## Ambiente
-Copie:
+Na pasta `renderer`, copie `.env.example` para `.env` e informe a URL do projeto Supabase de desenvolvimento e sua chave pública (`anon`).
+
 ```bash
 cp .env.example .env
+npm ci
+npm run dev
 ```
 
-E preencha:
-```env
-VITE_SUPABASE_URL=
-VITE_SUPABASE_ANON_KEY=
-```
+Não use chaves `service_role` no front-end.
 
-Para documentação geral do projeto, veja `../README.md`.
+## Comandos
 
-## Assets
-Os assets do app ficam separados por responsabilidade:
+| Comando | Finalidade |
+| --- | --- |
+| `npm run dev` | Iniciar o Vite |
+| `npm run build` | Compilar TypeScript e gerar o build |
+| `npm run lint` | Verificar o código |
+| `npm run preview` | Visualizar o build local |
 
-- `renderer/public/branding/`
-- `renderer/public/images/backgrounds/`
-- `renderer/public/images/company/`
-- `../resources/icons/`
+Os recursos visuais da interface ficam em `public/branding/` e `public/images/`. Os ícones do instalador ficam em `../resources/icons/`.
 
-Convenção:
-
-- `renderer/public/branding/`: logo e ícone usados em tempo de execução pelo frontend.
-- `renderer/public/images/`: imagens estáticas da interface.
-- `resources/icons/`: ícones de empacotamento para Electron Builder.
+Voltar ao [README principal](../README.md).
